@@ -1,5 +1,7 @@
 # Current Status
 
+Development is shelved as of December 22, 2026. See the [restart instructions](../README.md#resume-development). The following entries describe earlier work.
+
 ## Snapshot
 
 `VERIFIED`: Tracker Free's production implementation and isolated automated suites are complete and passing on macOS 26.6 build 25G70 with Xcode 26.6 build 17F113.

@@ -1,11 +1,11 @@
-<!-- tracker-free-docs-parity:v1 source-sha256=c55e40ef33ef4564fe21c7f8f72698c545c972dd7029037b1c17a24bfa30d769 source-path-base64=UkVBRE1FLm1k -->
+<!-- tracker-free-docs-parity:v1 source-sha256=9c7e2b0f411ba2d5a033337a04d184069bc1f16ba806a4c41611066756186f0f source-path-base64=UkVBRE1FLm1k -->
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="generator" content="Tracker Free DocsParity v1">
-  <meta name="source-sha256" content="c55e40ef33ef4564fe21c7f8f72698c545c972dd7029037b1c17a24bfa30d769">
+  <meta name="source-sha256" content="9c7e2b0f411ba2d5a033337a04d184069bc1f16ba806a4c41611066756186f0f">
   <title>Tracker Free</title>
   <style>
     :root { color-scheme: light dark; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.55; }
@@ -25,6 +25,14 @@
 <body>
   <p class="generated-note">Generated from <code>README.md</code>. Edit the Markdown source, then regenerate.</p>
   <h1 id="tracker-free">Tracker Free</h1>
+  <p>**Development shelved on December 22, 2026.** The installed macOS app runs independently of this checkout. The last development snapshot, <code>d3f3eae</code>, includes browser link cleaning. The November 4 release passed all four acceptance tests. Manual pasteboard, Shortcuts, login, energy, and cross-app checks remain open in <a href="docs/STATUS.html">the status report</a>.</p>
+  <h2 id="resume-development">Resume development</h2>
+  <ol>
+  <li>Follow <a href="#build-from-source">Build from source</a> to clone the repository and open <code>TrackerFree.xcodeproj</code> in Xcode with the macOS SDK.</li>
+  <li>Select the <code>TrackerFree</code> scheme. Run the Debug tests and Release acceptance commands in that section.</li>
+  <li>Test a separate build against <a href="docs/TESTING.html">the manual checks</a>. Keep the working copy in Applications until the replacement passes.</li>
+</ol>
+  <h2 id="overview">Overview</h2>
   <p>**A small macOS menu-bar app that removes tracking junk from links you copy. It leaves anything it isn't sure about alone.**</p>
   <p>Copy a link like this:</p>
   <pre><code class="language-text">https://example.com/article?id=42&amp;utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=fall</code></pre>

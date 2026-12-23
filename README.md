@@ -1,5 +1,15 @@
 # Tracker Free
 
+**Development shelved on December 22, 2026.** The installed macOS app runs independently of this checkout. The last development snapshot, `d3f3eae`, includes browser link cleaning. The November 4 release passed all four acceptance tests. Manual pasteboard, Shortcuts, login, energy, and cross-app checks remain open in [the status report](docs/STATUS.md).
+
+## Resume development
+
+1. Follow [Build from source](#build-from-source) to clone the repository and open `TrackerFree.xcodeproj` in Xcode with the macOS SDK.
+2. Select the `TrackerFree` scheme. Run the Debug tests and Release acceptance commands in that section.
+3. Test a separate build against [the manual checks](docs/TESTING.md). Keep the working copy in Applications until the replacement passes.
+
+## Overview
+
 **A small macOS menu-bar app that removes tracking junk from links you copy. It leaves anything it isn't sure about alone.**
 
 Copy a link like this:
