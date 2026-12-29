@@ -1,11 +1,11 @@
-<!-- tracker-free-docs-parity:v1 source-sha256=9c7e2b0f411ba2d5a033337a04d184069bc1f16ba806a4c41611066756186f0f source-path-base64=UkVBRE1FLm1k -->
+<!-- tracker-free-docs-parity:v1 source-sha256=77228c4c0e8d6542870b4aa315bedddbd6b3bcfb7667d334a4b4c09f5b197b87 source-path-base64=UkVBRE1FLm1k -->
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="generator" content="Tracker Free DocsParity v1">
-  <meta name="source-sha256" content="9c7e2b0f411ba2d5a033337a04d184069bc1f16ba806a4c41611066756186f0f">
+  <meta name="source-sha256" content="77228c4c0e8d6542870b4aa315bedddbd6b3bcfb7667d334a4b4c09f5b197b87">
   <title>Tracker Free</title>
   <style>
     :root { color-scheme: light dark; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.55; }
@@ -25,7 +25,7 @@
 <body>
   <p class="generated-note">Generated from <code>README.md</code>. Edit the Markdown source, then regenerate.</p>
   <h1 id="tracker-free">Tracker Free</h1>
-  <p>**Development shelved on December 22, 2026.** The installed macOS app runs independently of this checkout. The last development snapshot, <code>d3f3eae</code>, includes browser link cleaning. The November 4 release passed all four acceptance tests. Manual pasteboard, Shortcuts, login, energy, and cross-app checks remain open in <a href="docs/STATUS.html">the status report</a>.</p>
+  <p>**Development shelved on December 22, 2026.** The installed macOS app runs independently of this checkout. A December 28 maintenance fix handles X share tags that change name; that release passed all four acceptance tests. Manual pasteboard, Shortcuts, login, energy, and cross-app checks remain open in <a href="docs/STATUS.html">the status report</a>.</p>
   <h2 id="resume-development">Resume development</h2>
   <ol>
   <li>Follow <a href="#build-from-source">Build from source</a> to clone the repository and open <code>TrackerFree.xcodeproj</code> in Xcode with the macOS SDK.</li>
@@ -79,7 +79,7 @@
   <tbody>
     <tr>
       <td>X / Twitter status permalinks</td>
-      <td><code>s</code>, <code>t</code>, <code>a</code></td>
+      <td>every parameter, including <code>s</code>, <code>t</code>, <code>a</code>, <code>Yg</code></td>
       <td><code>https://x.com/user/status/123?a=xa3_abc&amp;s=20</code> → <code>https://x.com/user/status/123</code></td>
     </tr>
     <tr>
@@ -95,7 +95,7 @@
   </tbody>
 </table>
   <p>Host matching is exact. <code>https://x.com.evil/user/status/123?s=20&amp;t=abc</code> is left unchanged, and so is a YouTube search page with <code>si</code>.</p>
-  <p>**Functional parameters are always kept.** Built-in preserve rules protect names like <code>q</code>, <code>v</code>, <code>id</code>, <code>page</code>, <code>sort</code>, <code>filter</code>, <code>variant</code>, <code>list</code>, <code>index</code>, <code>start</code>, <code>end</code>, <code>origin</code>, <code>destination</code>, and Amazon affiliate <code>tag</code>. Any parameter that no rule mentions is kept as well.</p>
+  <p>**Functional parameters are always kept.** Built-in preserve rules protect names like <code>q</code>, <code>v</code>, <code>id</code>, <code>page</code>, <code>sort</code>, <code>filter</code>, <code>variant</code>, <code>list</code>, <code>index</code>, <code>start</code>, <code>end</code>, <code>origin</code>, <code>destination</code>, and Amazon affiliate <code>tag</code>. Any parameter that no rule mentions is kept as well, except on X status permalinks, where the path alone identifies the post.</p>
   <h2 id="what-it-never-touches">What it never touches</h2>
   <p>The guiding rule is simple: **when in doubt, leave the clipboard unchanged.**</p>
   <ul>

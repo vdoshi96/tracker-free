@@ -1,11 +1,11 @@
-<!-- tracker-free-docs-parity:v1 source-sha256=8a58767473c07d5d9cc95f11ec229e5a930a0832fc66cdb166c64fd86f17e103 source-path-base64=ZG9jcy9MT0cubWQ= -->
+<!-- tracker-free-docs-parity:v1 source-sha256=5efc5b85adf27bc732064da68a02e1ab12ad6229cbf5e05432579e9a956338ad source-path-base64=ZG9jcy9MT0cubWQ= -->
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="generator" content="Tracker Free DocsParity v1">
-  <meta name="source-sha256" content="8a58767473c07d5d9cc95f11ec229e5a930a0832fc66cdb166c64fd86f17e103">
+  <meta name="source-sha256" content="5efc5b85adf27bc732064da68a02e1ab12ad6229cbf5e05432579e9a956338ad">
   <title>Project Log</title>
   <style>
     :root { color-scheme: light dark; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.55; }
@@ -82,5 +82,10 @@
   <p><code>VERIFIED</code>: The new tests failed before the change (Chrome and WebKit inventories skipped) and pass after it. The Debug <code>-only-testing:TrackerFreeTests</code> run reported 88 top-level tests (84 XCTest and 4 Swift Testing): 87 passed, 1 Release-only performance case skipped, 0 failed. Release acceptance passed 4 of 4, and static safety and its tests pass.</p>
   <p><code>VERIFIED</code>: Installed the Release (executable SHA-256 <code>0ca3dd668eebc86e772732a7b316402049cda17ce3cc15c54808e3334da9ef62</code>, ad-hoc, Hardened Runtime, strict verification passed). With it running, a live Chrome copy and a live WebKit copy were each cleaned automatically to plain text plus the Tracker Free marker. Tracker Free was stopped while the raw inventories were captured. The user's prior clipboard link was saved first and restored afterwards.</p>
   <p><code>OPEN</code>: The Safari app itself was not driven, because doing so would have needed Safari automation settings changed. The evidence comes from the same system WebKit inside a WebKit view.</p>
+  <h2 id="2026-12-28-x-renamed-its-share-tag">2026-12-28 — X renamed its share tag</h2>
+  <p><code>VERIFIED</code>: Symptom: X status links copied with <code>?Yg=&lt;opaque value&gt;&amp;s=46</code> kept the <code>Yg</code> value. The installed app removed <code>s</code> and left <code>Yg</code>. The value has the same 19-character shape as the earlier <code>a</code> value, so X appears to have renamed the parameter.</p>
+  <p><code>VERIFIED</code>: Fix: added the <code>anyName</code> matcher and <code>builtin.remove.x.status.any</code>, which removes every remaining parameter on anchored X and Twitter status permalinks, and bumped the rule-set revision to <code>2026122801</code>. Validation rejects <code>anyName</code> on user rules, other actions, global or host scope, subdomain matching, and literal path prefixes. As a deliberate consequence, <code>lang</code> and other harmless parameters no longer survive on a status permalink unless a user preserve rule keeps them.</p>
+  <p><code>VERIFIED</code>: The new tests failed before the change and pass after it. The Debug <code>-only-testing:TrackerFreeTests</code> run reported 90 top-level tests (86 XCTest and 4 Swift Testing): 89 passed, 1 Release-only performance case skipped, 0 failed. Release acceptance passed 4 of 4, and static safety and its tests pass. The XCUITest suite was not rerun because the build host was locked.</p>
+  <p><code>VERIFIED</code>: Installed the Release (executable SHA-256 <code>98d9f789528dd414ff306803438b29467b0b09701f18354640c67429f291a7ef</code>, ad-hoc, Hardened Runtime, strict verification passed). With it running, 15 plain-text General-pasteboard links were checked: X status links with <code>Yg</code>, <code>a</code>, <code>s</code>, <code>t</code>, and an invented tag were cleaned, and X search, X profile, signed, token-bearing, and tracker-free links were unchanged.</p>
 </body>
 </html>

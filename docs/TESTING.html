@@ -1,11 +1,11 @@
-<!-- tracker-free-docs-parity:v1 source-sha256=18c077aaf3a172ce014c5064614d48324f655c813ca452b843fc660204b1e1f0 source-path-base64=ZG9jcy9URVNUSU5HLm1k -->
+<!-- tracker-free-docs-parity:v1 source-sha256=35ba03e8dc4f39956a41814c090376b59c6df6be40e5387e0565dda1ca2656b9 source-path-base64=ZG9jcy9URVNUSU5HLm1k -->
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="generator" content="Tracker Free DocsParity v1">
-  <meta name="source-sha256" content="18c077aaf3a172ce014c5064614d48324f655c813ca452b843fc660204b1e1f0">
+  <meta name="source-sha256" content="35ba03e8dc4f39956a41814c090376b59c6df6be40e5387e0565dda1ca2656b9">
   <title>Testing and QA</title>
   <style>
     :root { color-scheme: light dark; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.55; }
@@ -28,7 +28,7 @@
   <h2 id="test-isolation">Test isolation</h2>
   <p><code>VERIFIED</code>: Swift Testing covers the pure recognizer, tokenizer, protected-link classifier, rules, cleaner, parameterized fixtures, precedence order reversal, and deterministic encoding/idempotence properties.</p>
   <p><code>VERIFIED</code>: XCTest covers fake-pasteboard coordinator races, named <code>NSPasteboard.withUniqueName()</code> integration, timers, lifecycle, bounded imports, Release acceptance/performance, and XCUITest menu/Settings behavior.</p>
-  <p><code>VERIFIED</code>: The current Debug run (2026-11-04) reported 88 top-level tests (84 XCTest and 4 Swift Testing): 87 passed, one expected Release-only performance skip, and zero failures. An earlier settled run's parameterized/device-configuration expansion reported 150 passing cases and zero failures.</p>
+  <p><code>VERIFIED</code>: The current Debug run (2026-12-28) reported 90 top-level tests (86 XCTest and 4 Swift Testing): 89 passed, one expected Release-only performance skip, and zero failures. An earlier settled run's parameterized/device-configuration expansion reported 150 passing cases and zero failures.</p>
   <p>Ordinary automated tests must never use <code>NSPasteboard.general</code>. A static guard permits <code>.general</code> only in the production adapter and a separately isolated opt-in target.</p>
   <p>Any General-pasteboard integration test must:</p>
   <ul>
@@ -106,6 +106,7 @@
   <li><code>https://e.test/p?utm_source=x&amp;&amp;q=</code> becoming <code>https://e.test/p?&amp;q=</code>.</li>
   <li><code>https://e.test/p?UTM_source=x</code> remaining unchanged.</li>
   <li><code>https://x.com/person/status/123?a=xa3_synthetic&amp;s=20</code> becoming <code>https://x.com/person/status/123</code>, while <code>a</code> on <code>x.com/home</code> or another host is kept.</li>
+  <li><code>https://x.com/person/status/123?Yg=synthetic_token&amp;s=46</code> becoming <code>https://x.com/person/status/123</code>, while <code>Yg</code> on a profile, a lookalike host, or another host is kept, and a status link that also carries <code>token</code> stays protected.</li>
   <li><code>https://x.com.evil/user/status/123?s=20&amp;t=abc</code> remaining unchanged.</li>
   <li>Signed/authentication/invitation values with otherwise removable fields remaining unchanged.</li>
   <li><code>&quot; \thttps://e.test/p?utm_source=x \r\n&quot;</code> retaining its exact envelope around the cleaned core.</li>

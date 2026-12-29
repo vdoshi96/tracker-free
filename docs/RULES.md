@@ -8,7 +8,7 @@ Bundled and imported rules use a versioned typed model with:
 - User-rule documents may include `reviewedBuiltInRuleSetRevision`, the exact built-in revision against which preserve/removal overlaps were acknowledged.
 - `origin`: `builtIn` or `user`.
 - `action`: `removeParameter`, `preserveParameter`, or `hardProtectURL`.
-- `matcher`: `exactASCIIName` or `asciiPrefix`.
+- `matcher`: `exactASCIIName`, `asciiPrefix`, or `anyName`. `anyName` matches every field, and its `name` is only a display label. Validation accepts it only on a built-in `removeParameter` rule with `hostPath` scope, exact hosts, and a typed path predicate. Imported rules cannot use it.
 - ASCII `name` and explicit case sensitivity.
 - `scope`: `global`, `host`, or `hostPath`.
 - Exact canonical hosts, `includeSubdomains` defaulting false, and an optional safe path constraint.
@@ -26,9 +26,9 @@ Safe path constraints are absent, a literal prefix with segment-boundary semanti
 3. Matching user remove rule.
 4. Most-specific matching built-in scope: host+path, host, then global.
 5. At equal built-in specificity, preserve wins.
-6. At equal action/scope, exact name wins over prefix.
+6. At equal action/scope, exact name wins over prefix, and prefix wins over any-name.
 7. An unresolved collision preserves and reports a generic rule conflict.
-8. Unknown parameters preserve.
+8. Unknown parameters preserve, except on a route with a built-in `anyName` removal (currently only X and Twitter status permalinks).
 
 `RECOMMENDATION`: A user remove can override an ordinary built-in preserve only after a clear warning. It can never override a hard guard. Contradictory imports are rejected atomically; runtime uncertainty still preserves.
 
@@ -81,11 +81,13 @@ Unknown-preserve remains the final safety net. A verified host/path-specific rem
 
 ### X and Twitter
 
-`INFERENCE`: Remove `s`, `t`, and `a` only on exact `x.com`, `www.x.com`, `twitter.com`, `www.twitter.com`, and `mobile.twitter.com` hosts, and only on anchored `/{valid-handle}/status/{digits}` or `/i/web/status/{digits}` forms with permitted status suffixes.
+`INFERENCE`: Remove every query parameter, including `s`, `t`, and `a`, only on exact `x.com`, `www.x.com`, `twitter.com`, `www.twitter.com`, and `mobile.twitter.com` hosts, and only on anchored `/{valid-handle}/status/{digits}` or `/i/web/status/{digits}` forms with permitted status suffixes.
 
 Hard-exclude redirect, authentication, account, settings, reset, and email paths. Never remove `t` or `a` globally.
 
 `INFERENCE`: `a` was added in rule-set revision `2026110301` after X web Copy link URLs were observed carrying an opaque `a=` value beside `s=20`. X has not documented it; a status permalink resolves without it. Like `s` and `t`, it is removed only on anchored status permalinks.
+
+`INFERENCE`: `builtin.remove.x.status.any` was added in rule-set revision `2026122801` after X renamed that opaque value from `a` to `Yg`. The path alone identifies the post, so an allowlist of names would only fail again at the next rename. This also drops harmless parameters such as `lang` on a status permalink; a user preserve rule keeps one. Profiles, search, and other X routes keep unknown parameters, and whole-link guards still run first.
 
 ### YouTube
 
