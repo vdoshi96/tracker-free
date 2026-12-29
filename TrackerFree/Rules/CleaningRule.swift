@@ -14,6 +14,18 @@ public enum RuleAction: String, Codable, Sendable, CaseIterable {
 public enum RuleMatcher: String, Codable, Sendable, CaseIterable {
     case exactASCIIName
     case asciiPrefix
+    /// Matches every query field. Only a built-in removal on a typed path
+    /// predicate may use it, and `name` is then a display label.
+    case anyName
+
+    /// Lower ranks win when rules otherwise tie.
+    var precedenceRank: Int {
+        switch self {
+        case .exactASCIIName: 0
+        case .asciiPrefix: 1
+        case .anyName: 2
+        }
+    }
 }
 
 public enum RuleCaseSensitivity: String, Codable, Sendable, CaseIterable {
@@ -249,6 +261,7 @@ public enum RuleValidationError: Error, Sendable, Equatable {
     case invalidName(String)
     case invalidHost(String)
     case invalidScope(String)
+    case invalidMatcher(String)
     case invalidPathConstraint(String)
     case invalidExplanation(String)
     case invalidProvenanceURL(String)
@@ -353,6 +366,7 @@ enum RuleValidator {
                 throw RuleValidationError.invalidProvenanceURL(rule.id)
             }
             try validateScope(rule)
+            try validateMatcher(rule)
         }
 
         try validateUserContradictions(
@@ -366,6 +380,23 @@ enum RuleValidator {
             throw RuleValidationError.nonUserRuleInImport(offending)
         }
         try validateDocument(document)
+    }
+
+    /// `anyName` removes fields nobody has reviewed, so it is confined to
+    /// bundled removals on exact hosts and a typed content route.
+    private static func validateMatcher(_ rule: CleaningRule) throws {
+        guard rule.matcher == .anyName else {
+            return
+        }
+        guard rule.origin == .builtIn,
+              rule.action == .removeParameter,
+              rule.scope == .hostPath,
+              !rule.includeSubdomains,
+              let kind = rule.pathConstraint?.kind,
+              kind != .literalPrefix
+        else {
+            throw RuleValidationError.invalidMatcher(rule.id)
+        }
     }
 
     private static func validateScope(_ rule: CleaningRule) throws {
@@ -473,6 +504,8 @@ enum RuleValidator {
             return rhs.hasPrefix(lhs)
         case (.asciiPrefix, .asciiPrefix):
             return lhs.hasPrefix(rhs) || rhs.hasPrefix(lhs)
+        case (.anyName, _), (_, .anyName):
+            return true
         }
     }
 

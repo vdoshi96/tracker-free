@@ -332,6 +332,76 @@ final class RuleEngineTests: XCTestCase {
         )
     }
 
+    func testAnyNameMatcherIsLimitedToBuiltInRemovalsOnTypedPaths() throws {
+        let anyName = try XCTUnwrap(RuleMatcher(rawValue: "anyName"))
+        func rule(
+            origin: RuleOrigin = .builtIn,
+            action: RuleAction = .removeParameter,
+            scope: RuleScope = .hostPath,
+            hosts: [String] = ["x.com"],
+            includeSubdomains: Bool = false,
+            path: SafePathConstraint? = SafePathConstraint(
+                kind: .xStatusPermalink
+            )
+        ) -> CleaningRule {
+            TestRuleFactory.rule(
+                id: "any.name",
+                origin: origin,
+                action: action,
+                matcher: anyName,
+                name: "any-tag",
+                scope: scope,
+                hosts: hosts,
+                includeSubdomains: includeSubdomains,
+                pathConstraint: path
+            )
+        }
+
+        XCTAssertNoThrow(try TestRuleFactory.snapshot([rule()]))
+        let rejected = [
+            rule(origin: .user),
+            rule(action: .preserveParameter),
+            rule(action: .hardProtectURL),
+            rule(scope: .global, hosts: [], path: nil),
+            rule(scope: .host, path: nil),
+            rule(includeSubdomains: true),
+            rule(
+                path: SafePathConstraint(kind: .literalPrefix, value: "/a")
+            ),
+        ]
+        for candidate in rejected {
+            XCTAssertThrowsError(
+                try TestRuleFactory.snapshot([candidate])
+            ) { error in
+                XCTAssertEqual(
+                    error as? RuleValidationError,
+                    .invalidMatcher("any.name")
+                )
+            }
+        }
+    }
+
+    func testAnyNameRuleYieldsToUserPreserve() throws {
+        let keep = TestRuleFactory.rule(
+            id: "user.preserve.lang",
+            origin: .user,
+            action: .preserveParameter,
+            name: "lang"
+        )
+        let snapshot = try TestRuleFactory.builtInSnapshot().merging(
+            userRules: [keep],
+            revision: 2_100_000_000
+        )
+
+        XCTAssertEqual(
+            URLCleaner.clean(
+                "https://x.com/person/status/123?Yg=synthetic&lang=en",
+                using: snapshot
+            ).output,
+            "https://x.com/person/status/123?lang=en"
+        )
+    }
+
     @MainActor
     func testRuleStorePreviewsPersistsAndReloadsUserRules() throws {
         let builtIn = try TestRuleFactory.snapshot([

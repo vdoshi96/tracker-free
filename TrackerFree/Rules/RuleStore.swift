@@ -499,6 +499,8 @@ public final class RuleStore {
             return right.hasPrefix(left)
         case (.asciiPrefix, .asciiPrefix):
             return left.hasPrefix(right) || right.hasPrefix(left)
+        case (.anyName, _), (_, .anyName):
+            return true
         }
     }
 

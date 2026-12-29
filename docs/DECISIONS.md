@@ -47,7 +47,7 @@
 
 ## Rule policy
 
-`RECOMMENDATION`: Unknown parameters remain preserved. Exact documented names are safer than broad prefixes.
+`RECOMMENDATION`: Unknown parameters remain preserved. Exact documented names are safer than broad prefixes. The one exception is an X status permalink, where every parameter is removed because X renames its share tag and the path alone identifies the post.
 
 `RECOMMENDATION`: User preserve rules outrank user remove rules. User remove rules outrank ordinary built-ins only after a warning. Immutable URL guards outrank everything.
 

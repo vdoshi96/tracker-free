@@ -94,7 +94,7 @@ public struct RuleEngine: Sendable {
     private func preferredRule(from rules: [CleaningRule]) -> CleaningRule? {
         rules.sorted { lhs, rhs in
             if lhs.matcher != rhs.matcher {
-                return lhs.matcher == .exactASCIIName
+                return lhs.matcher.precedenceRank < rhs.matcher.precedenceRank
             }
             if lhs.scope.specificity != rhs.scope.specificity {
                 return lhs.scope.specificity > rhs.scope.specificity
@@ -123,6 +123,8 @@ public struct RuleEngine: Sendable {
             return candidateName == expected
         case .asciiPrefix:
             return candidateName.hasPrefix(expected)
+        case .anyName:
+            return true
         }
     }
 

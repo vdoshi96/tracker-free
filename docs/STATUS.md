@@ -1,16 +1,16 @@
 # Current Status
 
-Development is shelved as of December 22, 2026. See the [restart instructions](../README.md#resume-development). The following entries describe earlier work.
+Development is shelved as of December 22, 2026. See the [restart instructions](../README.md#resume-development). One maintenance fix, for renamed X share tags, followed on December 28, 2026.
 
 ## Snapshot
 
 `VERIFIED`: Tracker Free's production implementation and isolated automated suites are complete and passing on macOS 26.6 build 25G70 with Xcode 26.6 build 17F113.
 
-`VERIFIED`: The current Debug run (2026-11-04) reported 88 top-level tests (84 XCTest and 4 Swift Testing): 87 passed, one Release-only performance case was intentionally skipped, and none failed. An earlier settled run's expanded device/configuration reporting recorded 150 passes and zero failures across XCTest and Swift Testing engine, rule, coordinator, named-pasteboard, lifecycle, race, persistence, and static-architecture cases. The isolated XCUITest verifies the menu-extra status inventory and Settings focus for the dockless app.
+`VERIFIED`: The current Debug run (2026-12-28, Xcode 27.0) reported 90 top-level tests (86 XCTest and 4 Swift Testing): 89 passed, one Release-only performance case was intentionally skipped, and none failed. An earlier settled run's expanded device/configuration reporting recorded 150 passes and zero failures across XCTest and Swift Testing engine, rule, coordinator, named-pasteboard, lifecycle, race, persistence, and static-architecture cases. The isolated XCUITest verifies the menu-extra status inventory and Settings focus for the dockless app.
 
-`VERIFIED`: Release acceptance passed 4 of 4 tests with all 74 numbered fixtures, exact 64 KiB structural cases, 8 MiB early rejection, a maximum 512-rule shape, and 10,000 synthetic coordinator events. The observed worst 64 KiB median was 9.089834 ms, the long-name/512-rule median was 5.48 ms, and retained resident growth was 49,152 bytes. Release acceptance re-passed 4 of 4 on 2026-11-04 with a 4.46 ms long-name/512-rule median.
+`VERIFIED`: Release acceptance passed 4 of 4 tests with all 74 numbered fixtures, exact 64 KiB structural cases, 8 MiB early rejection, a maximum 512-rule shape, and 10,000 synthetic coordinator events. The observed worst 64 KiB median was 9.089834 ms, the long-name/512-rule median was 5.48 ms, and retained resident growth was 49,152 bytes. Release acceptance re-passed 4 of 4 on 2026-12-28 with a 4.12 ms long-name/512-rule median.
 
-`VERIFIED`: The Release with browser-companion support and rule-set revision `2026110301` was installed at `/Applications/Tracker Free.app` on 2026-11-04. Its executable is byte-identical to the verified build (SHA-256 `0ca3dd668eebc86e772732a7b316402049cda17ce3cc15c54808e3334da9ef62`), it is ad-hoc signed with Hardened Runtime and only the App Sandbox and user-selected read/write entitlements, passes strict code-signature verification, and launches successfully. Earlier installs that day replaced SHA-256 `c507d4de0e53fd0fdeedbee4517465e675c0de68652fd9b68442a76a310b27f1`, then `874236fcaafefc46170468617832df2bbcd32349112ca06800d0bf5b6e54259c`.
+`VERIFIED`: The Release with rule-set revision `2026122801` was installed at `/Applications/Tracker Free.app` on 2026-12-28. Its executable is byte-identical to the verified build (SHA-256 `98d9f789528dd414ff306803438b29467b0b09701f18354640c67429f291a7ef`), it is ad-hoc signed with Hardened Runtime and only the App Sandbox and user-selected read/write entitlements, passes strict code-signature verification, and launches successfully. It replaced the 2026-11-04 build, SHA-256 `0ca3dd668eebc86e772732a7b316402049cda17ce3cc15c54808e3334da9ef62`. Earlier installs on 2026-11-04 replaced SHA-256 `c507d4de0e53fd0fdeedbee4517465e675c0de68652fd9b68442a76a310b27f1`, then `874236fcaafefc46170468617832df2bbcd32349112ca06800d0bf5b6e54259c`.
 
 `OPEN`: Real General-pasteboard permission behavior, App Intent execution through Shortcuts, Launch at Login, ten-minute runtime network/energy observation, and the cross-application manual matrix still require current evidence before release.
 

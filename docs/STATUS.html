@@ -1,11 +1,11 @@
-<!-- tracker-free-docs-parity:v1 source-sha256=2145849221464994c9626effa3fea6077a7dd927c7dc8b76077c54b19384c5c2 source-path-base64=ZG9jcy9TVEFUVVMubWQ= -->
+<!-- tracker-free-docs-parity:v1 source-sha256=6c1bc4b8e0e03388b0b6ca5b0422e8dad5986c6b96612a55e48310980e70fc79 source-path-base64=ZG9jcy9TVEFUVVMubWQ= -->
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="generator" content="Tracker Free DocsParity v1">
-  <meta name="source-sha256" content="2145849221464994c9626effa3fea6077a7dd927c7dc8b76077c54b19384c5c2">
+  <meta name="source-sha256" content="6c1bc4b8e0e03388b0b6ca5b0422e8dad5986c6b96612a55e48310980e70fc79">
   <title>Current Status</title>
   <style>
     :root { color-scheme: light dark; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.55; }
@@ -25,12 +25,12 @@
 <body>
   <p class="generated-note">Generated from <code>docs/STATUS.md</code>. Edit the Markdown source, then regenerate.</p>
   <h1 id="current-status">Current Status</h1>
-  <p>Development is shelved as of December 22, 2026. See the <a href="../README.html#resume-development">restart instructions</a>. The following entries describe earlier work.</p>
+  <p>Development is shelved as of December 22, 2026. See the <a href="../README.html#resume-development">restart instructions</a>. One maintenance fix, for renamed X share tags, followed on December 28, 2026.</p>
   <h2 id="snapshot">Snapshot</h2>
   <p><code>VERIFIED</code>: Tracker Free's production implementation and isolated automated suites are complete and passing on macOS 26.6 build 25G70 with Xcode 26.6 build 17F113.</p>
-  <p><code>VERIFIED</code>: The current Debug run (2026-11-04) reported 88 top-level tests (84 XCTest and 4 Swift Testing): 87 passed, one Release-only performance case was intentionally skipped, and none failed. An earlier settled run's expanded device/configuration reporting recorded 150 passes and zero failures across XCTest and Swift Testing engine, rule, coordinator, named-pasteboard, lifecycle, race, persistence, and static-architecture cases. The isolated XCUITest verifies the menu-extra status inventory and Settings focus for the dockless app.</p>
-  <p><code>VERIFIED</code>: Release acceptance passed 4 of 4 tests with all 74 numbered fixtures, exact 64 KiB structural cases, 8 MiB early rejection, a maximum 512-rule shape, and 10,000 synthetic coordinator events. The observed worst 64 KiB median was 9.089834 ms, the long-name/512-rule median was 5.48 ms, and retained resident growth was 49,152 bytes. Release acceptance re-passed 4 of 4 on 2026-11-04 with a 4.46 ms long-name/512-rule median.</p>
-  <p><code>VERIFIED</code>: The Release with browser-companion support and rule-set revision <code>2026110301</code> was installed at <code>/Applications/Tracker Free.app</code> on 2026-11-04. Its executable is byte-identical to the verified build (SHA-256 <code>0ca3dd668eebc86e772732a7b316402049cda17ce3cc15c54808e3334da9ef62</code>), it is ad-hoc signed with Hardened Runtime and only the App Sandbox and user-selected read/write entitlements, passes strict code-signature verification, and launches successfully. Earlier installs that day replaced SHA-256 <code>c507d4de0e53fd0fdeedbee4517465e675c0de68652fd9b68442a76a310b27f1</code>, then <code>874236fcaafefc46170468617832df2bbcd32349112ca06800d0bf5b6e54259c</code>.</p>
+  <p><code>VERIFIED</code>: The current Debug run (2026-12-28, Xcode 27.0) reported 90 top-level tests (86 XCTest and 4 Swift Testing): 89 passed, one Release-only performance case was intentionally skipped, and none failed. An earlier settled run's expanded device/configuration reporting recorded 150 passes and zero failures across XCTest and Swift Testing engine, rule, coordinator, named-pasteboard, lifecycle, race, persistence, and static-architecture cases. The isolated XCUITest verifies the menu-extra status inventory and Settings focus for the dockless app.</p>
+  <p><code>VERIFIED</code>: Release acceptance passed 4 of 4 tests with all 74 numbered fixtures, exact 64 KiB structural cases, 8 MiB early rejection, a maximum 512-rule shape, and 10,000 synthetic coordinator events. The observed worst 64 KiB median was 9.089834 ms, the long-name/512-rule median was 5.48 ms, and retained resident growth was 49,152 bytes. Release acceptance re-passed 4 of 4 on 2026-12-28 with a 4.12 ms long-name/512-rule median.</p>
+  <p><code>VERIFIED</code>: The Release with rule-set revision <code>2026122801</code> was installed at <code>/Applications/Tracker Free.app</code> on 2026-12-28. Its executable is byte-identical to the verified build (SHA-256 <code>98d9f789528dd414ff306803438b29467b0b09701f18354640c67429f291a7ef</code>), it is ad-hoc signed with Hardened Runtime and only the App Sandbox and user-selected read/write entitlements, passes strict code-signature verification, and launches successfully. It replaced the 2026-11-04 build, SHA-256 <code>0ca3dd668eebc86e772732a7b316402049cda17ce3cc15c54808e3334da9ef62</code>. Earlier installs on 2026-11-04 replaced SHA-256 <code>c507d4de0e53fd0fdeedbee4517465e675c0de68652fd9b68442a76a310b27f1</code>, then <code>874236fcaafefc46170468617832df2bbcd32349112ca06800d0bf5b6e54259c</code>.</p>
   <p><code>OPEN</code>: Real General-pasteboard permission behavior, App Intent execution through Shortcuts, Launch at Login, ten-minute runtime network/energy observation, and the cross-application manual matrix still require current evidence before release.</p>
   <p><code>RECOMMENDATION</code>: Treat this file as the current authority. Preserve dated entries in <a href="LOG.html">Project log</a> as history rather than rewriting them.</p>
   <h2 id="release-gates">Release gates</h2>

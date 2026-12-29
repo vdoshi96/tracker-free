@@ -6,7 +6,7 @@
 
 `VERIFIED`: XCTest covers fake-pasteboard coordinator races, named `NSPasteboard.withUniqueName()` integration, timers, lifecycle, bounded imports, Release acceptance/performance, and XCUITest menu/Settings behavior.
 
-`VERIFIED`: The current Debug run (2026-11-04) reported 88 top-level tests (84 XCTest and 4 Swift Testing): 87 passed, one expected Release-only performance skip, and zero failures. An earlier settled run's parameterized/device-configuration expansion reported 150 passing cases and zero failures.
+`VERIFIED`: The current Debug run (2026-12-28) reported 90 top-level tests (86 XCTest and 4 Swift Testing): 89 passed, one expected Release-only performance skip, and zero failures. An earlier settled run's parameterized/device-configuration expansion reported 150 passing cases and zero failures.
 
 Ordinary automated tests must never use `NSPasteboard.general`. A static guard permits `.general` only in the production adapter and a separately isolated opt-in target.
 
@@ -61,6 +61,7 @@ Critical byte fixtures include:
 - `https://e.test/p?utm_source=x&&q=` becoming `https://e.test/p?&q=`.
 - `https://e.test/p?UTM_source=x` remaining unchanged.
 - `https://x.com/person/status/123?a=xa3_synthetic&s=20` becoming `https://x.com/person/status/123`, while `a` on `x.com/home` or another host is kept.
+- `https://x.com/person/status/123?Yg=synthetic_token&s=46` becoming `https://x.com/person/status/123`, while `Yg` on a profile, a lookalike host, or another host is kept, and a status link that also carries `token` stays protected.
 - `https://x.com.evil/user/status/123?s=20&t=abc` remaining unchanged.
 - Signed/authentication/invitation values with otherwise removable fields remaining unchanged.
 - `" \thttps://e.test/p?utm_source=x \r\n"` retaining its exact envelope around the cleaned core.

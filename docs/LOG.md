@@ -114,3 +114,12 @@
 
 `OPEN`: The Safari app itself was not driven, because doing so would have needed Safari automation settings changed. The evidence comes from the same system WebKit inside a WebKit view.
 
+## 2026-12-28 — X renamed its share tag
+
+`VERIFIED`: Symptom: X status links copied with `?Yg=<opaque value>&s=46` kept the `Yg` value. The installed app removed `s` and left `Yg`. The value has the same 19-character shape as the earlier `a` value, so X appears to have renamed the parameter.
+
+`VERIFIED`: Fix: added the `anyName` matcher and `builtin.remove.x.status.any`, which removes every remaining parameter on anchored X and Twitter status permalinks, and bumped the rule-set revision to `2026122801`. Validation rejects `anyName` on user rules, other actions, global or host scope, subdomain matching, and literal path prefixes. As a deliberate consequence, `lang` and other harmless parameters no longer survive on a status permalink unless a user preserve rule keeps them.
+
+`VERIFIED`: The new tests failed before the change and pass after it. The Debug `-only-testing:TrackerFreeTests` run reported 90 top-level tests (86 XCTest and 4 Swift Testing): 89 passed, 1 Release-only performance case skipped, 0 failed. Release acceptance passed 4 of 4, and static safety and its tests pass. The XCUITest suite was not rerun because the build host was locked.
+
+`VERIFIED`: Installed the Release (executable SHA-256 `98d9f789528dd414ff306803438b29467b0b09701f18354640c67429f291a7ef`, ad-hoc, Hardened Runtime, strict verification passed). With it running, 15 plain-text General-pasteboard links were checked: X status links with `Yg`, `a`, `s`, `t`, and an invented tag were cleaned, and X search, X profile, signed, token-bearing, and tracker-free links were unchanged.

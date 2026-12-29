@@ -1,11 +1,11 @@
-<!-- tracker-free-docs-parity:v1 source-sha256=27d64a6a296b12776cb74e57c7659733c8cf38f6eb871b6cdc4b429890840103 source-path-base64=ZG9jcy9ERUNJU0lPTlMubWQ= -->
+<!-- tracker-free-docs-parity:v1 source-sha256=58705dfc3d8195e916036993eea0073dcf1393d69dd0b4e13dce9ee343b5413d source-path-base64=ZG9jcy9ERUNJU0lPTlMubWQ= -->
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="generator" content="Tracker Free DocsParity v1">
-  <meta name="source-sha256" content="27d64a6a296b12776cb74e57c7659733c8cf38f6eb871b6cdc4b429890840103">
+  <meta name="source-sha256" content="58705dfc3d8195e916036993eea0073dcf1393d69dd0b4e13dce9ee343b5413d">
   <title>Decisions</title>
   <style>
     :root { color-scheme: light dark; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.55; }
@@ -52,7 +52,7 @@
   <p><code>RECOMMENDATION</code>: Use Foundation only for strict validation and inspection. Emit output only by deleting approved raw query fields from the original ASCII URL.</p>
   <p><code>RECOMMENDATION</code>: Never recursively clean nested values, resolve redirects, alter fragments, or transform literal Unicode URLs in version 1.</p>
   <h2 id="rule-policy">Rule policy</h2>
-  <p><code>RECOMMENDATION</code>: Unknown parameters remain preserved. Exact documented names are safer than broad prefixes.</p>
+  <p><code>RECOMMENDATION</code>: Unknown parameters remain preserved. Exact documented names are safer than broad prefixes. The one exception is an X status permalink, where every parameter is removed because X renames its share tag and the path alone identifies the post.</p>
   <p><code>RECOMMENDATION</code>: User preserve rules outrank user remove rules. User remove rules outrank ordinary built-ins only after a warning. Immutable URL guards outrank everything.</p>
   <p><code>RECOMMENDATION</code>: Rules are bundled or user-authored local typed data. No regex, script, wildcard host, remote fetch, or executable predicate is accepted.</p>
   <h2 id="privacy-and-distribution">Privacy and distribution</h2>

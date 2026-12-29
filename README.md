@@ -1,6 +1,6 @@
 # Tracker Free
 
-**Development shelved on December 22, 2026.** The installed macOS app runs independently of this checkout. The last development snapshot, `d3f3eae`, includes browser link cleaning. The November 4 release passed all four acceptance tests. Manual pasteboard, Shortcuts, login, energy, and cross-app checks remain open in [the status report](docs/STATUS.md).
+**Development shelved on December 22, 2026.** The installed macOS app runs independently of this checkout. A December 28 maintenance fix handles X share tags that change name; that release passed all four acceptance tests. Manual pasteboard, Shortcuts, login, energy, and cross-app checks remain open in [the status report](docs/STATUS.md).
 
 ## Resume development
 
@@ -48,13 +48,13 @@ A catch-all `utm_` prefix rule exists but is **off by default**, because it is e
 
 | Site | Parameter | Example |
 |---|---|---|
-| X / Twitter status permalinks | `s`, `t`, `a` | `https://x.com/user/status/123?a=xa3_abc&s=20` → `https://x.com/user/status/123` |
+| X / Twitter status permalinks | every parameter, including `s`, `t`, `a`, `Yg` | `https://x.com/user/status/123?a=xa3_abc&s=20` → `https://x.com/user/status/123` |
 | YouTube video routes | `si` | `https://youtu.be/abc?si=tok&t=90` → `https://youtu.be/abc?t=90` (the timestamp stays) |
 | Instagram content routes | `igsh`, `igshid` | `https://www.instagram.com/reel/ABC/?igsh=FAKE` → `https://www.instagram.com/reel/ABC/` |
 
 Host matching is exact. `https://x.com.evil/user/status/123?s=20&t=abc` is left unchanged, and so is a YouTube search page with `si`.
 
-**Functional parameters are always kept.** Built-in preserve rules protect names like `q`, `v`, `id`, `page`, `sort`, `filter`, `variant`, `list`, `index`, `start`, `end`, `origin`, `destination`, and Amazon affiliate `tag`. Any parameter that no rule mentions is kept as well.
+**Functional parameters are always kept.** Built-in preserve rules protect names like `q`, `v`, `id`, `page`, `sort`, `filter`, `variant`, `list`, `index`, `start`, `end`, `origin`, `destination`, and Amazon affiliate `tag`. Any parameter that no rule mentions is kept as well, except on X status permalinks, where the path alone identifies the post.
 
 ## What it never touches
 

@@ -167,7 +167,35 @@ final class URLCleanerTests: XCTestCase {
             ),
             (
                 "https://x.com/person/status/123?s=20&t=abc&lang=en",
-                "https://x.com/person/status/123?lang=en"
+                "https://x.com/person/status/123"
+            ),
+            (
+                "https://x.com/person/status/123?Yg=synthetic_token&s=46",
+                "https://x.com/person/status/123"
+            ),
+            (
+                "https://twitter.com/person/status/123/photo/1?Zq9=synthetic#m",
+                "https://twitter.com/person/status/123/photo/1#m"
+            ),
+            (
+                "https://x.com/i/web/status/123?never_seen_before",
+                "https://x.com/i/web/status/123"
+            ),
+            (
+                "https://x.com/person?Yg=synthetic_token",
+                nil
+            ),
+            (
+                "https://x.com/search?q=cats&f=live",
+                nil
+            ),
+            (
+                "https://x.com.evil/person/status/123?Yg=synthetic_token",
+                nil
+            ),
+            (
+                "https://example.com/person/status/123?Yg=synthetic_token",
+                nil
             ),
             (
                 "https://x.com/home?s=20&t=abc",
@@ -226,6 +254,14 @@ final class URLCleanerTests: XCTestCase {
             )
         }
 
+        XCTAssertEqual(
+            URLCleaner.clean(
+                "https://x.com/person/status/123?Yg=synthetic&token=secret",
+                using: snapshot
+            ).decision,
+            .protected,
+            "Whole-link guards must still outrank the any-name X post rule"
+        )
         XCTAssertEqual(
             URLCleaner.clean(
                 "https://x.com/i/redirect?utm_source=x",
